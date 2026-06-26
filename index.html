@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YourMood 🌸 – Sahabat Hari PMS-mu</title>
+  <meta name="description" content="Aplikasi interaktif yang menemanimu di hari-hari PMS dengan musik HIVI, affirmasi, dan aktivitas menyenangkan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petals-container" id="petalsContainer"></div>
+
+<!-- ======= HEADER / HERO ======= -->
+<header class="hero" id="home">
+  <div class="hero-glow"></div>
+  <nav class="navbar">
+    <div class="brand">🌸 YourMood</div>
+    <div class="nav-links">
+      <a href="#mood-check">Mood</a>
+      <a href="#playlist">Musik</a>
+      <a href="#activities">Aktivitas</a>
+      <a href="#food">Makanan</a>
+      <a href="#affirmation">Affirmasi</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#mood-check" onclick="closeMobile()">Mood</a>
+    <a href="#playlist" onclick="closeMobile()">Musik</a>
+    <a href="#activities" onclick="closeMobile()">Aktivitas</a>
+    <a href="#food" onclick="closeMobile()">Makanan</a>
+    <a href="#affirmation" onclick="closeMobile()">Affirmasi</a>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">✨ Hari ini untukmu</div>
+    <h1 class="hero-title">Hai, Eca! 🌷</h1>
+    <p class="hero-sub">Aku tau lagi nggak enak badan. Tapi kamu nggak sendirian</p>
+    <div class="hero-stats">
+      <div class="stat-pill">🩷 Kamu luar biasa</div>
+      <div class="stat-pill">🎵 Musik HIVI siap</div>
+      <div class="stat-pill">🍦 Mood booster aktif</div>
+    </div>
+    <a href="#mood-check" class="hero-cta">Mulai Yuk! →</a>
+  </div>
+</header>
+
+<!-- ======= MOOD CHECK ======= -->
+<section class="section" id="mood-check">
+  <div class="container">
+    <div class="section-badge">💭 Mood Tracker</div>
+    <h2 class="section-title">Lagi ngerasa gimana sekarang?</h2>
+    <p class="section-sub">Pilih yang paling mirip sama perasaanmu hari ini</p>
+
+    <div class="mood-grid" id="moodGrid">
+      <button class="mood-card" data-mood="sakit" onclick="selectMood(this)">
+        <span class="mood-emoji">😣</span>
+        <span class="mood-label">Sakit Banget</span>
+      </button>
+      <button class="mood-card" data-mood="kesel" onclick="selectMood(this)">
+        <span class="mood-emoji">😤</span>
+        <span class="mood-label">Kesel & Bad Mood</span>
+      </button>
+      <button class="mood-card" data-mood="sedih" onclick="selectMood(this)">
+        <span class="mood-emoji">😢</span>
+        <span class="mood-label">Pengen Nangis</span>
+      </button>
+      <button class="mood-card" data-mood="lelah" onclick="selectMood(this)">
+        <span class="mood-emoji">😴</span>
+        <span class="mood-label">Capek & Lemas</span>
+      </button>
+      <button class="mood-card" data-mood="makan" onclick="selectMood(this)">
+        <span class="mood-emoji">🍦</span>
+        <span class="mood-label">Pengen Makan Enak</span>
+      </button>
+      <button class="mood-card" data-mood="oke" onclick="selectMood(this)">
+        <span class="mood-emoji">✨</span>
+        <span class="mood-label">Lumayan Oke</span>
+      </button>
+    </div>
+
+    <!-- Response Box -->
+    <div class="mood-response" id="moodResponse" style="display:none">
+      <div class="response-content" id="responseContent"></div>
+    </div>
+
+    <!-- Breathing Exercise -->
+    <div class="breathing-card" id="breathingCard">
+      <h3>🌬️ Tarik Napas Bareng Aku</h3>
+      <p>Ini bisa bantu ngurangin nyeri dan stres lho!</p>
+      <div class="breath-circle" id="breathCircle">
+        <span id="breathText">Tekan Start</span>
+      </div>
+      <div class="breath-instruction" id="breathInstruction">Tenang aja, ikutin aja napasnya 💕</div>
+      <button class="btn-primary" id="breathBtn" onclick="startBreathing()">Start Napas Bareng</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======= PAIN RELIEF ======= -->
+<section class="section section-alt" id="pain">
+  <div class="container">
+    <div class="section-badge">💊 Pain Helper</div>
+    <h2 class="section-title">Tips Redam Nyeri PMS</h2>
+    <p class="section-sub">Cara-cara yang beneran work buat kamu yang lagi kesakitan</p>
+
+    <div class="tips-grid">
+      <div class="tip-card" data-delay="0">
+        <div class="tip-icon">🛁</div>
+        <h4>Botol Hangat</h4>
+        <p>Tempelkan botol air hangat ke perut atau punggung bawah. Panas membantu mengendurkan otot yang kram.</p>
+        <div class="tip-tag">Ampuh!</div>
+      </div>
+      <div class="tip-card" data-delay="100">
+        <div class="tip-icon">🧘‍♀️</div>
+        <h4>Child's Pose</h4>
+        <p>Berlutut, lalu condongkan tubuh ke depan dengan tangan lurus. Tahan 30 detik untuk relaksasi otot perut.</p>
+        <div class="tip-tag">Coba Yuk</div>
+      </div>
+      <div class="tip-card" data-delay="200">
+        <div class="tip-icon">🍵</div>
+        <h4>Matcha Hangat</h4>
+        <p>Matcha mengandung L-theanine yang membantu mood dan punya anti-inflamasi alami. Cozy banget!</p>
+        <div class="tip-tag">Fav!</div>
+      </div>
+      <div class="tip-card" data-delay="300">
+        <div class="tip-icon">💧</div>
+        <h4>Minum Air Banyak</h4>
+        <p>Dehidrasi bisa memperparah kram. Minum 8-10 gelas air sehari, bisa tambah irisan lemon atau mint.</p>
+        <div class="tip-tag">Wajib</div>
+      </div>
+      <div class="tip-card" data-delay="400">
+        <div class="tip-icon">🎵</div>
+        <h4>Musik HIVI!</h4>
+        <p>Musik yang kamu suka bisa melepas endorphin alami! Yuk dengerin HIVI sambil rebahan nyaman.</p>
+        <div class="tip-tag">Mood Up!</div>
+      </div>
+      <div class="tip-card" data-delay="500">
+        <div class="tip-icon">🍫</div>
+        <h4>Dark Chocolate</h4>
+        <p>Dark chocolate merangsang serotonin dan meningkatkan mood. Plus enak banget kan? 🤭</p>
+        <div class="tip-tag">Yummy</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= PLAYLIST HIVI ======= -->
+<section class="section" id="playlist">
+  <div class="container">
+    <div class="section-badge">🎵 Playlist Spesial</div>
+    <h2 class="section-title">HIVI! – Lagu Penyemangat</h2>
+    <p class="section-sub">Klik lagu di bawah → video langsung muncul dan bisa diputar! 🎶</p>
+
+    <div class="music-layout">
+      <!-- Left: Video Player -->
+      <div class="video-side">
+        <div class="video-placeholder" id="videoPlaceholder">
+          <div class="vp-icon">🎵</div>
+          <div class="vp-text">Pilih lagu dari daftar<br>untuk mulai menonton!</div>
+          <button class="btn-primary" onclick="playSong(0)">▶ Putar Lagu Pertama</button>
+        </div>
+        <div class="youtube-embed" id="youtubeEmbed" style="display:none">
+          <div class="yt-header">
+            <span id="ytTitle">🎵 HIVI! – Now Playing</span>
+            <button onclick="closeYoutube()" class="close-yt" title="Tutup video">✕</button>
+          </div>
+          <div class="yt-frame-wrap" id="videoFrameWrap">
+            <!-- HTML5 video akan di-inject di sini oleh JavaScript -->
+          </div>
+        </div>
+        <div class="player-now-playing" id="nowPlayingBar" style="display:none">
+          <div class="player-album spinning" id="playerAlbum">🎵</div>
+          <div class="player-info">
+            <div class="player-title" id="playerTitle">–</div>
+            <div class="player-artist">HIVI! 🌟</div>
+            <div class="player-mood" id="playerMood">–</div>
+          </div>
+        </div>
+        <div class="player-controls" id="playerControls" style="display:none">
+          <button class="ctrl-btn" onclick="prevSong()" title="Sebelumnya">⏮</button>
+          <button class="ctrl-btn play-btn" id="playBtn" onclick="togglePlay()" title="Pause / Play">⏸</button>
+          <button class="ctrl-btn" onclick="nextSong()" title="Berikutnya">⏭</button>
+        </div>
+      </div>
+
+      <!-- Right: Playlist -->
+      <div class="playlist-side">
+        <div class="playlist-header">📋 Daftar Lagu</div>
+        <div class="playlist-list" id="playlistList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ACTIVITIES ======= -->
+<section class="section section-alt" id="activities">
+  <div class="container">
+    <div class="section-badge">🎨 Aktivitas Seru</div>
+    <h2 class="section-title">Yuk, Alihkan Pikiranmu!</h2>
+    <p class="section-sub">Pilih aktivitas yang bikin hatimu senang hari ini</p>
+
+    <div class="activities-grid">
+
+      <!-- Melukis -->
+      <div class="activity-card" id="act-paint">
+        <div class="act-header">
+          <span class="act-icon">🎨</span>
+          <h3>Mini Canvas Digital</h3>
+        </div>
+        <p>Coret-coret bebas, ekspresi perasaanmu lewat warna!</p>
+        <div class="canvas-tools">
+          <div class="color-palette">
+            <button class="color-dot active" data-color="#F4A7B9" onclick="setColor(this)" style="background:#F4A7B9" title="Pink"></button>
+            <button class="color-dot" data-color="#C9A96E" onclick="setColor(this)" style="background:#C9A96E" title="Cream"></button>
+            <button class="color-dot" data-color="#7EB8C9" onclick="setColor(this)" style="background:#7EB8C9" title="Biru"></button>
+            <button class="color-dot" data-color="#9B9EA4" onclick="setColor(this)" style="background:#9B9EA4" title="Abu"></button>
+            <button class="color-dot" data-color="#2C2C2C" onclick="setColor(this)" style="background:#2C2C2C" title="Hitam"></button>
+            <button class="color-dot" data-color="#A8D8A8" onclick="setColor(this)" style="background:#A8D8A8" title="Hijau Matcha"></button>
+            <button class="color-dot" data-color="#FFB347" onclick="setColor(this)" style="background:#FFB347" title="Orange"></button>
+            <button class="color-dot eraser" onclick="setEraser()" title="Eraser">◻</button>
+          </div>
+          <div class="brush-size">
+            <label>Ukuran: <span id="brushSizeLabel">8</span>px</label>
+            <input type="range" id="brushSize" min="2" max="40" value="8" oninput="updateBrush(this.value)" />
+          </div>
+        </div>
+        <canvas id="drawCanvas" width="600" height="300"></canvas>
+        <div class="canvas-actions">
+          <button class="btn-outline" onclick="clearCanvas()">🗑 Hapus</button>
+          <button class="btn-primary" onclick="saveCanvas()">💾 Simpan</button>
+        </div>
+      </div>
+
+      <!-- Membaca -->
+      <div class="activity-card" id="act-read">
+        <div class="act-header">
+          <span class="act-icon">📚</span>
+          <h3>Kutipan Buku Favorit</h3>
+        </div>
+        <p>Kalimat-kalimat indah dari berbagai buku yang bisa menenangkan hati</p>
+        <div class="quote-carousel" id="quoteCarousel">
+          <div class="book-quote" id="currentQuote">
+            <span class="quote-mark">"</span>
+            <p class="quote-text" id="quoteText">Kamu tidak perlu menunggu sempurna untuk memulai. Mulailah, dan kesempurnaan akan mengikutimu.</p>
+            <div class="quote-source" id="quoteSource">— The Alchemist, Paulo Coelho</div>
+          </div>
+        </div>
+        <div class="quote-controls">
+          <button class="btn-outline" onclick="prevQuote()">← Sebelumnya</button>
+          <button class="btn-primary" onclick="nextQuote()">Selanjutnya →</button>
+        </div>
+        <div class="quote-dots" id="quoteDots"></div>
+      </div>
+
+      <!-- Jalan-jalan virtual -->
+      <div class="activity-card" id="act-walk">
+        <div class="act-header">
+          <span class="act-icon">🌸</span>
+          <h3>Virtual Walk – Healing Place</h3>
+        </div>
+        <p>Pilih tempatmu jalan-jalan hari ini dan bayangkan kamu ada di sana!</p>
+        <div class="places-grid">
+          <button class="place-btn active" onclick="selectPlace(this, 'taman')" data-place="taman">🌿 Taman Bunga</button>
+          <button class="place-btn" onclick="selectPlace(this, 'pantai')" data-place="pantai">🏖 Pantai Tenang</button>
+          <button class="place-btn" onclick="selectPlace(this, 'cafe')" data-place="cafe">☕ Cozy Café</button>
+          <button class="place-btn" onclick="selectPlace(this, 'hutan')" data-place="hutan">🌲 Hutan Pinus</button>
+        </div>
+        <div class="place-scene" id="placeScene">
+          <div class="scene-emoji" id="sceneEmoji">🌸🌿🦋🌺🌸</div>
+          <div class="scene-text" id="sceneText">Kamu berjalan pelan di taman penuh bunga. Angin semilir, wangi bunga di sekitarmu. Semua baik-baik saja... 💕</div>
+        </div>
+        <button class="btn-primary" onclick="generateScene()">🎲 Destinasi Lain</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOD MOOD ======= -->
+<section class="section" id="food">
+  <div class="container">
+    <div class="section-badge">🍦 Food Mood</div>
+    <h2 class="section-title">Mau Makan Apa Hari Ini?</h2>
+    <p class="section-sub">Spin the wheel buat dapetin rekomendasi makanan mood booster!</p>
+
+    <div class="food-wheel-wrapper">
+      <div class="wheel-container">
+        <canvas id="foodWheel" width="300" height="300"></canvas>
+        <div class="wheel-pointer">▼</div>
+      </div>
+      <button class="spin-btn" id="spinBtn" onclick="spinWheel()">🎡 Spin!</button>
+      <div class="spin-result" id="spinResult" style="display:none">
+        <div class="result-emoji" id="resultEmoji"></div>
+        <div class="result-text" id="resultText"></div>
+        <div class="result-desc" id="resultDesc"></div>
+      </div>
+    </div>
+
+    <div class="food-cards">
+      <div class="food-card">
+        <div class="food-emoji">🍦</div>
+        <h4>Es Krim</h4>
+        <p>Pilih rasa favoritmu! Dingin dan manis — langsung bikin mood naik.</p>
+        <div class="food-tag">Sweet Therapy</div>
+      </div>
+      <div class="food-card">
+        <div class="food-emoji">🌶️</div>
+        <h4>Seblak</h4>
+        <p>Pedas-gurih yang addictive! Sensasi pedas bikin otak release endorphin.</p>
+        <div class="food-tag">Endorphin Rush</div>
+      </div>
+      <div class="food-card">
+        <div class="food-emoji">🍵</div>
+        <h4>Matcha Latte</h4>
+        <p>L-theanine dalam matcha bantu tenangkan pikiran dan kurangi anxiety.</p>
+        <div class="food-tag">Mood Stabilizer</div>
+      </div>
+      <div class="food-card">
+        <div class="food-emoji">🍪</div>
+        <h4>Dubai Chewy Cookie</h4>
+        <p>Crunchy di luar, lembut di dalam — bak kamu yang tangguh tapi lembut hati!</p>
+        <div class="food-tag">Comfort Food</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= AFFIRMATION ======= -->
+<section class="section section-alt" id="affirmation">
+  <div class="container">
+    <div class="section-badge">💌 Affirmasi</div>
+    <h2 class="section-title">Kata-kata Untukmu 🌷</h2>
+    <p class="section-sub">Karena kamu butuh diingatkan betapa kerennya kamu</p>
+
+    <div class="affirmation-card" id="affirmationCard">
+      <div class="aff-glow"></div>
+      <div class="aff-emoji" id="affEmoji">💕</div>
+      <p class="aff-text" id="affText">Kamu boleh ngerasa sakit hari ini. Itu wajar. Tapi ingat — ini akan berlalu, dan kamu jauh lebih kuat dari yang kamu kira.</p>
+      <div class="aff-author" id="affAuthor">– Dari YourMood, untukmu 🌸</div>
+    </div>
+
+    <div class="aff-controls">
+      <button class="btn-outline" onclick="prevAffirmation()">← Sebelumnya</button>
+      <button class="btn-primary glow-btn" onclick="nextAffirmation()">Kata Selanjutnya 💕</button>
+    </div>
+
+    <!-- Diary mini -->
+    <div class="diary-box">
+      <h3>📓 Curhatan Hari Ini</h3>
+      <p>Tulis aja apapun yang kamu rasain, ini privat dan aman 🔒</p>
+      <textarea id="diaryText" placeholder="Hai... hari ini aku ngerasa..." maxlength="500"></textarea>
+      <div class="diary-footer">
+        <span id="charCount">0/500</span>
+        <button class="btn-primary" onclick="saveDiary()">💾 Simpan</button>
+      </div>
+      <div class="diary-saved" id="diarySaved" style="display:none">✅ Tersimpan! Perasaanmu valid. 💕</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">🌸 YourMood</div>
+    <p class="footer-note">PMS itu nyata. Perasaanmu valid. Kamu luar biasa. ✨</p>
+    <div class="footer-links">
+      <a href="#home">↑ Kembali ke Atas</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

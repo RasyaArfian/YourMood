@@ -1,0 +1,9 @@
+# Abaikan folder video lokal (terlalu besar untuk GitHub)
+File_Video_Musik_HIVI/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
